@@ -1,3 +1,7 @@
+# 1.1.6
+
+Update for the current game version (2026.11.26).
+
 # 1.1.5
 
 Fix a bug.

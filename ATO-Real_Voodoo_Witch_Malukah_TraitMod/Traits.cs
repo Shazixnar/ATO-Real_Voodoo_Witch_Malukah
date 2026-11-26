@@ -21,7 +21,7 @@ namespace TraitMod
         [HarmonyPatch(typeof(Character), "DamageBonus")]
         public static void DamageBonusPostfix(ref Character __instance, ref float[] __result)
         {
-            if (AtOManager.Instance.TeamHaveTrait("shazixnarhealingbrew") && __instance.GetMaxHP() > 120 && __instance.IsHero)
+            if (AtOManager.Instance.team.TeamHaveTrait("shazixnarhealingbrew") && __instance.GetMaxHP() > 120 && __instance.IsHero)
             {
                 int hpDifference = __instance.GetMaxHP() - 120;
                 if (hpDifference >= 9)
@@ -35,7 +35,7 @@ namespace TraitMod
         [HarmonyPatch(typeof(Character), "GetTraitDamagePercentModifiers")]
         public static void GetTraitDamagePercentModifiersPostfix(ref Character __instance, ref float __result)
         {
-            if (AtOManager.Instance.TeamHaveTrait("shazixnarhealingbrew") && __instance.GetMaxHP() > 120 && __instance.IsHero)
+            if (AtOManager.Instance.team.TeamHaveTrait("shazixnarhealingbrew") && __instance.GetMaxHP() > 120 && __instance.IsHero)
             {
                 int hpDifference = __instance.GetMaxHP() - 120;
                 if (hpDifference >= 9)
@@ -51,7 +51,7 @@ namespace TraitMod
         [HarmonyPatch(typeof(Character), "HealReceivedBonus")]
         public static void HealReceivedPostfix(ref Character __instance, ref float[] __result)
         {
-            if (AtOManager.Instance.TeamHaveTrait("shazixnarhealingbrew") && __instance.GetMaxHP() > 120 && __instance.IsHero)
+            if (AtOManager.Instance.team.TeamHaveTrait("shazixnarhealingbrew") && __instance.GetMaxHP() > 120 && __instance.IsHero)
             {
                 int hpDifference = __instance.GetMaxHP() - 120;
                 if (hpDifference >= 9)
@@ -63,9 +63,11 @@ namespace TraitMod
         }
 
         [HarmonyPostfix]
-        [HarmonyPatch(typeof(CardData), "SetDescriptionNew")]
-        public static void SetDescriptionNewPostfix(ref CardData __instance)
+        [HarmonyPatch(typeof(Cards.Utility.CardDescriptionUtility), "SetDescriptionNew")]
+        public static void SetDescriptionNewPostfix(Cards.CardRealtimeData __0)
         {
+            Cards.CardRealtimeData __instance = __0;
+            if (__instance == null) return;
             if (__instance.Item != null && __instance.Item.AuracurseCustomString == "itemCustomTextExplodeChargesMonsters")
             {
                 if (__instance.Item.AuracurseCustomModValue1 - 25 >= 0)
@@ -87,7 +89,7 @@ namespace TraitMod
             Character target,
             int auxInt,
             string auxString,
-            CardData castedCard)
+            Cards.CardRealtimeData castedCard)
         {
             switch(trait)
             {
@@ -112,7 +114,7 @@ namespace TraitMod
             Character target,
             int auxInt,
             string auxString,
-            CardData castedCard,
+            Cards.CardRealtimeData castedCard,
             string trait)
         {
             if (character == null || target == null || !target.Alive) return;
@@ -133,7 +135,7 @@ namespace TraitMod
             Character target,
             int auxInt,
             string auxString,
-            CardData castedCard,
+            Cards.CardRealtimeData castedCard,
             string trait)
         {
             if (character == null || castedCard == null) return;
@@ -167,8 +169,8 @@ namespace TraitMod
             EffectsManager.Instance.PlayEffectAC("energy", true, character.HeroItem?.CharImageT, false, 0f);
 
             // 找到当前生命值最低的英雄
-            Hero[] teamHero = MatchManager.Instance.GetTeamHero();
-            Hero lowHpHero = null;
+            var teamHero = MatchManager.Instance.GetTeamHero();
+            Character lowHpHero = null;
             int lowestHp = int.MaxValue;
             foreach (var hero in teamHero)
             {
@@ -198,13 +200,13 @@ namespace TraitMod
             Character target,
             int auxInt,
             string auxString,
-            CardData castedCard,
+            Cards.CardRealtimeData castedCard,
             string trait)
         {
             if (MatchManager.Instance != null && castedCard != null && castedCard.GetCardTypes().Contains(Enums.CardType.Healing_Spell))
             {
-                Hero[] teamHero = MatchManager.Instance.GetTeamHero();
-                for (int i = 0; i < teamHero.Length; i++)
+                var teamHero = MatchManager.Instance.GetTeamHero();
+                for (int i = 0; i < teamHero.Count; i++)
                 {
                     if (teamHero[i] != null && teamHero[i].HeroData != null && teamHero[i].Alive)
                     {
@@ -230,7 +232,7 @@ namespace TraitMod
                 Character __3,               // target
                 int __4,                     // auxInt
                 string __5,                  // auxString
-                CardData __6,                // castedCard
+                Cards.CardRealtimeData __6,                // castedCard
                 Trait __instance)
             {
                 string trait = __1;
@@ -286,24 +288,24 @@ namespace TraitMod
                     float DamageWhenConsumedPerChargeModify = 2;
                     if (!flag2)
                     {
-                        if (__instance.TeamHaveItem("thedarkone", 0, true))
+                        if (__instance.team.TeamHaveItem("thedarkone", 0, true))
                         {
                             ExplodeAtStacksModify += Globals.Instance.GetItemData("thedarkone").AuracurseCustomModValue1 - 25;
                         }
-                        if (__instance.TeamHaveItem("blackdeck", 0, true))
+                        if (__instance.team.TeamHaveItem("blackdeck", 0, true))
                         {
                             ExplodeAtStacksModify += Globals.Instance.GetItemData("blackdeck").AuracurseCustomModValue1 - 25;
                         }
-                        if (__instance.TeamHaveItem("cupofdeath", 0, true))
+                        if (__instance.team.TeamHaveItem("cupofdeath", 0, true))
                         {
                             ExplodeAtStacksModify += Globals.Instance.GetItemData("cupofdeath").AuracurseCustomModValue1 - 25;
                         }
-                        if (__instance.TeamHaveTrait("shazixnarshadowform"))
+                        if (__instance.team.TeamHaveTrait("shazixnarshadowform"))
                         {
                             ExplodeAtStacksModify += 5;
                             DamageWhenConsumedPerChargeModify += 0.5f;
                         }
-                        if (__instance.TeamHavePerk("mainperkdark2c"))
+                        if (__instance.team.TeamHavePerk("mainperkdark2c"))
                         {
                             DamageWhenConsumedPerChargeModify += 0.7f;
                         }
@@ -316,11 +318,11 @@ namespace TraitMod
                     float DamageWhenConsumedPerChargeModify = 2;
                     if (!flag)
                     {
-                        if (__instance.TeamHaveTrait("shazixnarshadowform"))
+                        if (__instance.team.TeamHaveTrait("shazixnarshadowform"))
                         {
                             DamageWhenConsumedPerChargeModify += 0.5f;
                         }
-                        if (__instance.TeamHavePerk("mainperkdark2c"))
+                        if (__instance.team.TeamHavePerk("mainperkdark2c"))
                         {
                             DamageWhenConsumedPerChargeModify += 0.7f;
                         }
@@ -330,12 +332,12 @@ namespace TraitMod
             }
             else if (_acId == "sharp" && _type == "set" && flag2)
             {
-                if (__instance.TeamHavePerk("mainperkSharp1d"))
+                if (__instance.team.TeamHavePerk("mainperkSharp1d"))
                 { // Sharp on heros also increases the Shadow damage by 1 per charge.
                     __result.AuraDamageType3 = Enums.DamageType.Shadow;
                     __result.AuraDamageIncreasedPerStack3 = 1;
                 }
-                if (__instance.TeamHaveTrait("shrilltone"))
+                if (__instance.team.TeamHaveTrait("shrilltone"))
                 {
                     __result.AuraDamageType4 = Enums.DamageType.Mind;
                     __result.AuraDamageIncreasedPerStack4 = 1;
@@ -343,30 +345,30 @@ namespace TraitMod
             }
             else if (_acId == "regeneration" && _type == "set" && flag2)
             {
-                if (__instance.TeamHavePerk("mainperkregeneration1c"))
+                if (__instance.team.TeamHavePerk("mainperkregeneration1c"))
                 { // Regeneration on heroes also increases all resistance by 0.5% per charge and increases Max HP by 1 per charge.
                     __result.ResistModified = Enums.DamageType.All;
                     __result.ResistModifiedPercentagePerStack = 0.5f;
                     __result.CharacterStatModified = Enums.CharacterStat.Hp;
                     __result.CharacterStatModifiedValuePerStack = 1;
                 }
-                if (__instance.TeamHaveTrait("shazixnarjinx"))
+                if (__instance.team.TeamHaveTrait("shazixnarjinx"))
                 { // Regeneration on heroes increases Shadow damage by 0.5 per charge.
                     __result.AuraDamageType = Enums.DamageType.Shadow;
                     __result.AuraDamageIncreasedPerStack = 0.5f;
                 }
-                if (__instance.TeamHaveTrait("shazixnarmojo"))
+                if (__instance.team.TeamHaveTrait("shazixnarmojo"))
                 { // Increase Max charge 25
                     __result.MaxMadnessCharges = 75;
                 }
             }
             else if (_acId == "vitality" && _type == "set" && flag2)
             {
-                if (__instance.TeamHaveTrait("shazixnarmojo"))
+                if (__instance.team.TeamHaveTrait("shazixnarmojo"))
                 { // Increase Max charge 25
                     __result.MaxMadnessCharges = 75;
                 }
-                if (__instance.TeamHavePerk("mainperkvitality1a") && _characterTarget != null)
+                if (__instance.team.TeamHavePerk("mainperkvitality1a") && _characterTarget != null)
                 { // Vitality on heroes instead increases Max HP by 8 per charge.
                     __result.CharacterStatModifiedValuePerStack = 8;
                 }
