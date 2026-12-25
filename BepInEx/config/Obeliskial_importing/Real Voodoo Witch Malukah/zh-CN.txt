@@ -1,0 +1,16 @@
+shazixnarhealingbrew=愈露药酒
+shazixnarhealingbrew_description=英雄最大生命值每有 9 点超过 120 点，即可增加 0.2 所有伤害和提升 2% 伤害输出。<br>打出一张耗费能量的“治疗法术”或“暗影法术”牌时，返还 1 能量，赋予伤势最重要的英雄 2 再生和 1 活力。（3 次/回合）
+shazixnarjinx=霉运
+shazixnarjinx_description=命中造成伤害时，施加 2 黑暗和 2 中毒。<br>英雄身上的每层再生会提高 0.5 暗影伤害。
+shazixnarmojo=魔药
+shazixnarmojo_description=再生 +1，活力 +1，最大层数为 75。<br>打出一张“治疗法术”牌时，对全体英雄驱散 1。
+shazixnarshadowform=暗影形态
+shazixnarshadowform_description=黑暗 +2，中毒 +2。<br>敌人身上的黑暗爆炸层数 +5，受到的黑暗爆炸会提高每层 0.5 伤害。
+custommainperksharp1d=英雄身上的每层锐利也会增加 1 暗影伤害。
+custommainperkregeneration1c=英雄身上的每层再生也会提高 0.5% 所有抗性和 1 最大生命值。
+custommainperkvitality1a=英雄身上的每层活力转而使其最大生命值提升 8。
+custommainperkdark2c=敌人受到的黑暗爆炸会提高每层 0.7 伤害。
+traits_healingbrew=愈露药酒
+traits_jinx=霉运
+traits_mojo=魔药
+traits_shadowform=暗影形态
